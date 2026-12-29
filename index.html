@@ -1,443 +1,402 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GOLDMEDAL LED | Sales Reporting Portal</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<style>
-:root{font-family:Inter,Arial,sans-serif;color:#182230;background:#f4f6fa}
-*{box-sizing:border-box}body{margin:0}
-header{background:#132b4a;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:20px;margin:0}
-main{max-width:1200px;margin:24px auto;padding:0 16px}
-.panel{background:white;border:1px solid #e2e7ef;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px #162b4608}
-.center{text-align:center;max-width:520px;margin:8vh auto}
-.muted{color:#667085}.hidden{display:none!important}
-button,.btn{border:0;border-radius:8px;padding:10px 14px;background:#145da0;color:white;cursor:pointer;font-weight:600}
-button.secondary{background:#e8eef6;color:#183451}
-button.danger{background:#b42318}
-input,select{padding:10px;border:1px solid #cfd7e3;border-radius:8px;min-width:0;width:100%;background:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{font-size:25px;font-weight:700;margin-top:6px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.toolbar>*{flex:1 1 160px}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f4;font-size:13px}
-th{background:#f7f9fc}
-.cards{display:none}
-.record{border:1px solid #e5eaf1;border-radius:10px;padding:12px;margin:10px 0}
-label{font-size:13px;font-weight:600;display:block;margin:10px 0 5px}
-.status{padding:5px 9px;border-radius:20px;background:#e9f7ef;color:#167344;font-size:12px}
-#message{margin:12px 0;color:#b42318;white-space:pre-wrap}
-iframe{position:absolute;width:1px;height:1px;border:0;left:-10px;bottom:-10px}
-.adminrow{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-@media(max-width:650px){
-header{padding:15px}
-main{margin:14px auto}
-.tablewrap{display:none}
-.cards{display:block}
-.adminrow{grid-template-columns:1fr 1fr}
-.center{margin-top:5vh}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOLDMEDAL LED | Sales Reporting Portal</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg-body); color: var(--text-main); line-height: 1.5; }
+
+    /* Navbar */
+    .navbar {
+      background: var(--primary); color: #fff; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
+    .brand-badge { background: #ef4444; color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .user-pill { font-size: 0.85rem; color: #cbd5e1; background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 20px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 16px; font-size: 0.875rem; font-weight: 500; border-radius: 6px;
+      border: 1px solid transparent; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-ghost-light { background: transparent; border-color: rgba(255,255,255,0.2); color: #fff; }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.1); }
+
+    /* Layout & Cards */
+    .container { max-width: 1280px; margin: 28px auto; padding: 0 24px; }
+    .auth-wrapper { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 140px); }
+    .auth-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 40px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    .auth-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .auth-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .auth-actions { display: flex; flex-direction: column; gap: 12px; }
+    .auth-note { margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); background: #f8fafc; padding: 10px; border-radius: 6px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 28px; overflow: hidden; }
+    .card-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .card-title { font-size: 1.05rem; font-weight: 600; }
+    .card-body { padding: 24px; }
+
+    /* Filters & Inputs */
+    .filter-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .form-control { padding: 8px 12px; font-size: 0.875rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; min-width: 170px; }
+    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group .form-control { width: 100%; }
+
+    /* Table */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
+    th { background: #f8fafc; color: var(--text-muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; padding: 12px 24px; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 24px; border-bottom: 1px solid var(--border); }
+    tbody tr:hover { background: #f8fafc; }
+    .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+    .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
+
+    /* Party Checklist */
+    .assign-box { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .party-checklist {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+      max-height: 220px; overflow-y: auto; padding: 14px; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 6px; margin: 12px 0 16px;
+    }
+    .checkbox-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
-<header>
-<h1>GOLDMEDAL LED · Sales Reporting Portal</h1>
-<div id="userbar" class="hidden">
-<span id="who"></span>
-<button class="secondary" onclick="logout()">Sign out</button>
-</div>
-</header>
+  <header class="navbar">
+    <div class="brand">
+      <span>GOLDMEDAL LED</span>
+      <span class="brand-badge">Sales Portal</span>
+    </div>
+    <div class="nav-actions">
+      <span class="user-pill" id="userEmailDisplay">Not signed in</span>
+      <button class="btn btn-ghost-light hidden" id="btnSignOut" onclick="handleSignOut()">Sign out</button>
+    </div>
+  </header>
 
-<main>
-<section id="login" class="panel center">
-<h2>Welcome</h2>
-<p class="muted">Sign in using your approved company Google account.</p>
-<div id="g_id_onload"></div>
-<div id="googleButton"></div>
-  <button type="button" onclick="testBridge()">
-  Test Bridge Connection
-</button>
-<div id="message"></div>
-<p class="muted" style="font-size:12px">Only accounts activated by the portal administrator can access reports.</p>
-</section>
+  <main class="container">
+    <!-- Login Section -->
+    <section id="loginView" class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Welcome</h2>
+        <p>Sign in using your approved company Google account.</p>
+        <div class="auth-actions">
+          <button class="btn btn-primary" onclick="handleSignIn()">Sign in with Google</button>
+          <button class="btn btn-outline" onclick="testBridge()">Test Bridge Connection</button>
+        </div>
+        <div class="auth-note" id="bridgeStatus">
+          Only accounts activated by the portal administrator can access reports.
+        </div>
+      </div>
+    </section>
 
-<section id="app" class="hidden">
-<div class="panel">
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-<div>
-<strong id="greeting"></strong>
-<div class="muted" id="roleline"></div>
-</div>
-<div>
-<button onclick="refresh()">Refresh report</button>
-<button class="secondary" onclick="exportCsv()">Export CSV</button>
-</div>
-</div>
-</div>
+    <!-- Dashboard Section -->
+    <section id="dashboardView" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h1 style="font-size: 1.35rem; font-weight: 700;">Sales Reporting Portal</h1>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Scheme performance & party tracking</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-outline" onclick="refreshReport()">Refresh report</button>
+          <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+        </div>
+      </div>
 
-<div class="grid">
-<div class="panel">
-<div class="muted">Visible parties</div>
-<div class="kpi" id="kpiParties">0</div>
-</div>
-<div class="panel">
-<div class="muted">Report records</div>
-<div class="kpi" id="kpiRows">0</div>
-</div>
-</div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Visible parties</div>
+          <div class="kpi-value" id="kpiParties">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Report records</div>
+          <div class="kpi-value" id="kpiRecords">0</div>
+        </div>
+      </div>
 
-<div class="panel">
-<h3>Scheme Report</h3>
-<div class="toolbar">
-<input id="search" placeholder="Search party, district, area or executive" oninput="renderRows()">
-<select id="district" onchange="renderRows()"><option value="">All districts</option></select>
-<select id="area" onchange="renderRows()"><option value="">All areas</option></select>
-</div>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Scheme Report</h3>
+          <div class="filter-group">
+            <select id="districtFilter" class="form-control" onchange="applyFilters()">
+              <option value="">All districts</option>
+            </select>
+            <select id="areaFilter" class="form-control" onchange="applyFilters()">
+              <option value="">All areas</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Party Name</th>
+                <th>District</th>
+                <th>Area</th>
+                <th>Executive</th>
+                <th class="text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <tr><td colspan="5" class="empty-state">No matching records.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Party Name</th>
-<th>District</th>
-<th>Area</th>
-<th>Executive</th>
-<th>Total</th>
-</tr>
-</thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
-<div id="cards" class="cards"></div>
-<div id="empty" class="muted hidden">No matching records.</div>
-</div>
-
-<section id="admin" class="panel hidden">
-<h3>Admin · Employee access</h3>
-<div class="grid">
-<div>
-<label>Email</label>
-<input id="newEmail" type="email" placeholder="employee@example.com">
-</div>
-<div>
-<label>Employee name</label>
-<input id="newName" placeholder="Employee name">
-</div>
-<div>
-<label>Role</label>
-<select id="newRole">
-<option>EXECUTIVE</option>
-<option>ADMIN</option>
-</select>
-</div>
-<div>
-<label>Status</label>
-<select id="newStatus">
-<option>ACTIVE</option>
-<option>INACTIVE</option>
-</select>
-</div>
-</div>
-<p><button onclick="saveUser()">Save / update employee</button></p>
-<div id="usersList"></div>
-
-<div id="assignBox" class="hidden">
-<h4 id="assignTitle">Assign parties</h4>
-<input id="partySearch" placeholder="Filter party list" oninput="filterPartyOptions()">
-<div id="partyOptions" style="max-height:230px;overflow:auto;margin:10px 0"></div>
-<button onclick="saveAssignments()">Save party assignments</button>
-<button class="secondary" onclick="closeAssignments()">Cancel</button>
-</div>
-</section>
-</section>
-</main>
-
-<!-- Updated: iframe now loads the Apps Script bridge -->
-<iframe
-id="bridge"
-title="Secure Apps Script bridge"
-src="https://script.google.com/macros/s/AKfycbyk43S2B31Rrelg3wA8ZftbL9R7_OpykXbgmOROJd8Ama6qJl4hbqJSl78cy9H_8U9xOQ/exec?bridge=1">
-</iframe>
-
+      <!-- Admin Section -->
+      <div class="card hidden" id="adminSection">
+        <div class="card-header">
+          <h3 class="card-title">Admin · Employee access</h3>
+        </div>
+        <div class="card-body">
+          <div class="admin-grid">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="empEmail" class="form-control" placeholder="user@company.com">
+            </div>
+            <div class="form-group">
+              <label>Employee name</label>
+              <input type="text" id="empName" class="form-control" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <select id="empRole" class="form-control">
+                <option value="EXECUTIVE">EXECUTIVE</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </div>
+            <div class="form-group">
 <script>
-const CONFIG = {
-CLIENT_ID: '411654294273-85u1dontafkqn4ugi059tabjm1avvnd4.apps.googleusercontent.com',
-BRIDGE_URL: 'https://script.google.com/macros/s/AKfycbyk43S2B31Rrelg3wA8ZftbL9R7_OpykXbgmOROJd8Ama6qJl4hbqJSl78cy9H_8U9xOQ/exec?bridge=1',
-FRONTEND_ORIGIN: 'https://saideepakgm.github.io'
-};
+    let appState = {
+      user: null,
+      records: [],
+      filteredRecords: []
+    };
 
-let idToken = '', currentUser = null, report = null, adminData = null, assigningEmail = '';
-let pending = new Map(), requestCounter = 0;
+    // Auto-authenticate when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      handleSignIn();
+    });
 
-function showMessage(msg){
-document.getElementById('message').textContent=msg||'';
-}
+    function setUserSession(userObj) {
+      if (!userObj || !userObj.role) {
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('btnSignOut').classList.add('hidden');
+        document.getElementById('userEmailDisplay').textContent = 'Not signed in';
+        return;
+      }
 
-function initGoogle(){
-if(!window.google || !google.accounts || !google.accounts.id){
-setTimeout(initGoogle,250);
-return;
-}
-if(CONFIG.CLIENT_ID.includes('PASTE_')){
-showMessage('Setup required: add your Google OAuth Client ID in index.html.');
-return;
-}
-google.accounts.id.initialize({
-client_id:CONFIG.CLIENT_ID,
-callback:credential=>{
-idToken=credential.credential;
-showMessage('Verifying your account…');
-callApi('init',{}).then(openPortal).catch(handleError);
-},
-auto_select:false
-});
-google.accounts.id.renderButton(
-document.getElementById('googleButton'),
-{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:260}
-);
-}
-window.addEventListener('load',initGoogle);
+      appState.user = userObj;
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('btnSignOut').classList.remove('hidden');
+      document.getElementById('userEmailDisplay').textContent = `${userObj.email} · ${userObj.role}`;
 
-function callApi(action,payload){
-return new Promise((resolve,reject)=>{
-const frame=document.getElementById('bridge');
-if(!frame.contentWindow){
-reject(new Error('Secure bridge is not ready.'));
-return;
-}
-const requestId='r'+(++requestCounter)+'_'+Date.now();
-pending.set(requestId,{resolve,reject});
+      const adminPanel = document.getElementById('adminSection');
+      if (userObj.role === 'ADMIN') {
+        adminPanel.classList.remove('hidden');
+      } else {
+        adminPanel.classList.add('hidden');
+      }
+    }
 
-frame.contentWindow.postMessage({
-channel:'GOLDMEDAL_LED',
-requestId,
-action,
-payload:Object.assign({},payload,{idToken}),
-parentOrigin:location.origin
-},'*');
+    function renderTable(data) {
+      appState.filteredRecords = data;
+      const tbody = document.getElementById('reportTableBody');
+      
+      document.getElementById('kpiRecords').textContent = data.length;
+      const uniqueParties = new Set(data.map(r => r.partyName));
+      document.getElementById('kpiParties').textContent = uniqueParties.size;
 
-setTimeout(()=>{
-if(pending.has(requestId)){
-pending.delete(requestId);
-reject(new Error('Backend timed out. Check the Apps Script bridge and deployment URL.'));
-}
-},30000);
-});
-}
-function testBridge(){
-  showMessage('Testing secure bridge connection...');
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No matching records.</td></tr>';
+        return;
+      }
 
-  callApi('ping',{}).then(result=>{
-    showMessage('SUCCESS: '+result.message);
-  }).catch(error=>{
-    showMessage('BRIDGE TEST FAILED: '+error.message);
-  });
-}
-window.addEventListener('message',event=>{
-if(event.source!==document.getElementById('bridge').contentWindow)return;
-const msg=event.data;
-if(!msg||msg.channel!=='GOLDMEDAL_LED_RESULT')return;
-const item=pending.get(msg.requestId);
-if(!item)return;
-pending.delete(msg.requestId);
-if(msg.ok)item.resolve(msg.result);
-else item.reject(new Error(msg.error||'Request failed.'));
-});
+      tbody.innerHTML = data.map(row => `
+        <tr>
+          <td style="font-weight: 500;">${escapeHtml(row.partyName)}</td>
+          <td>${escapeHtml(row.district)}</td>
+          <td>${escapeHtml(row.area)}</td>
+          <td>${escapeHtml(row.executive)}</td>
+          <td class="text-right" style="font-weight: 600;">${Number(row.total || 0).toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('');
+    }
 
-function openPortal(data){
-currentUser=data.user;
-report=data.report;
-document.getElementById('login').classList.add('hidden');
-document.getElementById('app').classList.remove('hidden');
-document.getElementById('userbar').classList.remove('hidden');
-document.getElementById('who').textContent=currentUser.name+' · '+currentUser.role;
-document.getElementById('greeting').textContent='Welcome, '+currentUser.name;
-document.getElementById('roleline').textContent=currentUser.email+' · '+currentUser.role;
-if(currentUser.role==='ADMIN'){
-document.getElementById('admin').classList.remove('hidden');
-loadAdmin();
-}
-drawReport();
-}
+    function populateFilters(records) {
+      const districts = [...new Set(records.map(r => r.district).filter(Boolean))].sort();
+      const areas = [...new Set(records.map(r => r.area).filter(Boolean))].sort();
 
-function handleError(e){
-const msg=(e&&e.message)||String(e);
-showMessage(msg.includes('ACCESS_NOT_APPROVED')
-?'Your Google account is not active in the USERS sheet. Contact the administrator.'
-:msg);
-document.getElementById('app').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden');
-}
+      const distSel = document.getElementById('districtFilter');
+      const areaSel = document.getElementById('areaFilter');
 
-function logout(){
-idToken='';
-currentUser=null;
-report=null;
-adminData=null;
-document.getElementById('app').classList.add('hidden');
-document.getElementById('userbar').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden');
-showMessage('Signed out. Choose the Google account you want to use.');
-if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
-document.getElementById('googleButton').innerHTML='';
-initGoogle();
-}
+      distSel.innerHTML = '<option value="">All districts</option>' + 
+        districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      
+      areaSel.innerHTML = '<option value="">All areas</option>' + 
+        areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+    }
 
-function refresh(){
-callApi('getReport',{}).then(r=>{
-report=r.report;
-drawReport();
-}).catch(handleError);
-}
+    function applyFilters() {
+      const dist = document.getElementById('districtFilter').value;
+      const area = document.getElementById('areaFilter').value;
 
-function drawReport(){
-const rows=report.rows||[];
-document.getElementById('kpiParties').textContent=new Set(rows.map(r=>r.party)).size;
-document.getElementById('kpiRows').textContent=rows.length;
-fillSelect('district',[...new Set(rows.map(r=>r.district).filter(Boolean))].sort());
-fillSelect('area',[...new Set(rows.map(r=>r.area).filter(Boolean))].sort());
-renderRows();
-}
+      const filtered = appState.records.filter(r => {
+        return (!dist || r.district === dist) && (!area || r.area === area);
+      });
+      renderTable(filtered);
+    }
 
-function fillSelect(id,values){
-const el=document.getElementById(id),old=el.value;
-el.innerHTML='<option value="">All '+(id==='district'?'districts':'areas')+'</option>'+values.map(v=>'<option>'+esc(v)+'</option>').join('');
-el.value=old;
-}
+    function exportCSV() {
+      if (!appState.filteredRecords.length) {
+        alert('No records available to export.');
+        return;
+      }
+      const headers = ['Party Name', 'District', 'Area', 'Executive', 'Total'];
+      const rows = appState.filteredRecords.map(r => [
+        `"${(r.partyName || '').replace(/"/g, '""')}"`,
+        `"${(r.district || '').replace(/"/g, '""')}"`,
+        `"${(r.area || '').replace(/"/g, '""')}"`,
+        `"${(r.executive || '').replace(/"/g, '""')}"`,
+        r.total || 0
+      ]);
 
-function filteredRows(){
-const q=document.getElementById('search').value.toLowerCase();
-const d=document.getElementById('district').value;
-const a=document.getElementById('area').value;
-return (report.rows||[]).filter(r=>
-(!d||r.district===d)&&
-(!a||r.area===a)&&
-[r.party,r.district,r.area,r.executive].join(' ').toLowerCase().includes(q)
-);
-}
+      const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Goldmedal_Scheme_Report_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+    }
 
-function renderRows(){
-const rows=filteredRows();
-document.getElementById('tbody').innerHTML=rows.map(r=>
-'<tr><td>'+esc(r.party)+'</td><td>'+esc(r.district)+'</td><td>'+esc(r.area)+'</td><td>'+esc(r.executive)+'</td><td>'+esc(r.total)+'</td></tr>'
-).join('');
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
 
-document.getElementById('cards').innerHTML=rows.map(r=>
-'<div class="record"><b>'+esc(r.party)+'</b><div>'+esc(r.district)+' · '+esc(r.area)+'</div><small>'+esc(r.executive)+' · Total: '+esc(r.total)+'</small></div>'
-).join('');
+    // --- Backend Google Apps Script Bridges ---
+    function handleSignIn() {
+      const statusEl = document.getElementById('bridgeStatus');
+      statusEl.textContent = 'Authenticating your Google session...';
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run
+          .withSuccessHandler(res => {
+            if (res && res.authorized) {
+              setUserSession(res.user);
+              refreshReport();
+            } else {
+              statusEl.textContent = res?.message || 'Access denied. Contact administrator.';
+              setUserSession(null);
+            }
+          })
+          .withFailureHandler(err => {
+            statusEl.textContent = 'Auth error: ' + err.message;
+          })
+          .authorizeUser();
+      }
+    }
 
-document.getElementById('empty').classList.toggle('hidden',rows.length>0);
-}
+    function handleSignOut() {
+      setUserSession(null);
+    }
 
-function exportCsv(){
-const rows=filteredRows();
-const data=[['Party Name','District','Area','Executive','Total'],...rows.map(r=>[r.party,r.district,r.area,r.executive,r.total])];
-const csv=data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
-const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='GOLDMEDAL_LED_Scheme_Report.csv';
-a.click();
-URL.revokeObjectURL(url);
-}
+    function testBridge() {
+      const statusEl = document.getElementById('bridgeStatus');
+      statusEl.textContent = 'Testing connection...';
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run
+          .withSuccessHandler(res => statusEl.textContent = 'Bridge active: ' + JSON.stringify(res))
+          .withFailureHandler(err => statusEl.textContent = 'Bridge error: ' + err.message)
+          .ping();
+      }
+    }
 
-async function loadAdmin(){
-try{
-adminData=await callApi('adminList',{});
-renderUsers();
-}catch(e){
-alert(e.message);
-}
-}
+    function refreshReport() {
+      if (typeof google !== 'undefined' && google.script) {
+        google.script.run
+          .withSuccessHandler(data => {
+            appState.records = data || [];
+            populateFilters(appState.records);
+            renderTable(appState.records);
+          })
+          .withFailureHandler(err => alert('Failed to load report: ' + err.message))
+          .getSchemeReport();
+      }
+    }
 
-function renderUsers(){
-const root=document.getElementById('usersList');
-root.innerHTML='<h4>Employee accounts</h4>'+adminData.users.map(u=>
-'<div class="adminrow"><div><b>'+esc(u.name)+'</b><br><small>'+esc(u.email)+'</small></div><div>'+esc(u.role)+'<br><small>'+esc(u.status)+'</small></div><div><small>'+u.parties.length+' assigned parties</small></div><div><button class="secondary" onclick="editUser('+js(u.email)+','+js(u.name)+','+js(u.role)+','+js(u.status)+')">Edit</button> '+(u.role==='EXECUTIVE'?'<button class="secondary" onclick="openAssignments('+js(u.email)+')">Assign</button>':'')+' <button class="danger" onclick="deleteUser('+js(u.email)+')">Delete</button></div></div>'
-).join('');
-}
+    function saveEmployee() {
+      const payload = {
+        email: document.getElementById('empEmail').value.trim(),
+        name: document.getElementById('empName').value.trim(),
+        role: document.getElementById('empRole').value,
+        status: document.getElementById('empStatus').value
+      };
+      if (!payload.email) return alert('Email is required.');
 
-function editUser(email,name,role,status){
-document.getElementById('newEmail').value=email;
-document.getElementById('newName').value=name;
-document.getElementById('newRole').value=role;
-document.getElementById('newStatus').value=status;
-window.scrollTo({top:document.getElementById('admin').offsetTop,behavior:'smooth'});
-}
+      google.script.run
+        .withSuccessHandler(() => alert('Employee saved successfully.'))
+        .withFailureHandler(err => alert('Error: ' + err.message))
+        .saveEmployeeAccess(payload);
+    }
 
-async function saveUser(){
-try{
-adminData=await callApi('adminSaveUser',{
-email:document.getElementById('newEmail').value,
-name:document.getElementById('newName').value,
-role:document.getElementById('newRole').value,
-status:document.getElementById('newStatus').value
-});
-renderUsers();
-alert('Employee saved.');
-}catch(e){
-alert(e.message);
-}
-}
+    function savePartyAssignments() {
+      const email = document.getElementById('empEmail').value.trim();
+      if (!email) return alert('Enter an employee email first.');
+      const checked = [...document.querySelectorAll('#partyChecklist input:checked')].map(cb => cb.value);
 
-async function deleteUser(email){
-if(!confirm('Delete '+email+'?'))return;
-try{
-adminData=await callApi('adminDeleteUser',{email});
-renderUsers();
-}catch(e){
-alert(e.message);
-}
-}
+      google.script.run
+        .withSuccessHandler(() => alert('Party assignments updated.'))
+        .withFailureHandler(err => alert('Error: ' + err.message))
+        .updatePartyAssignments(email, checked);
+    }
 
-function openAssignments(email){
-assigningEmail=email;
-const u=adminData.users.find(x=>x.email===email);
-const selected=new Set(u?u.parties:[]);
-document.getElementById('assignTitle').textContent='Assign parties to '+email;
-document.getElementById('assignBox').classList.remove('hidden');
-document.getElementById('partySearch').value='';
-document.getElementById('partyOptions').dataset.selected=JSON.stringify([...selected]);
-filterPartyOptions();
-}
-
-function filterPartyOptions(){
-const q=document.getElementById('partySearch').value.toLowerCase();
-const selected=new Set(JSON.parse(document.getElementById('partyOptions').dataset.selected||'[]'));
-document.getElementById('partyOptions').innerHTML=adminData.parties.filter(p=>p.toLowerCase().includes(q)).map(p=>
-'<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" value="'+esc(p)+'" '+(selected.has(p)?'checked':'')+' style="width:auto"> '+esc(p)+'</label>'
-).join('');
-}
-
-function closeAssignments(){
-document.getElementById('assignBox').classList.add('hidden');
-}
-
-async function saveAssignments(){
-const parties=[...document.querySelectorAll('#partyOptions input:checked')].map(x=>x.value);
-try{
-adminData=await callApi('adminSetAssignments',{email:assigningEmail,parties});
-renderUsers();
-closeAssignments();
-alert('Assignments saved.');
-}catch(e){
-alert(e.message);
-}
-}
-
-function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function js(v){
-return JSON.stringify(String(v??''));
-}
-</script>
+    function resetAdminForm() {
+      document.getElementById('empEmail').value = '';
+      document.getElementById('empName').value = '';
+      document.getElementById('empRole').value = 'EXECUTIVE';
+      document.getElementById('empStatus').value = 'ACTIVE';
+    }
+  </script>
 </body>
 </html>
