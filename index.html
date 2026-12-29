@@ -60,6 +60,9 @@ main{margin:14px auto}
 <p class="muted">Sign in using your approved company Google account.</p>
 <div id="g_id_onload"></div>
 <div id="googleButton"></div>
+  <button type="button" onclick="testBridge()">
+  Test Bridge Connection
+</button>
 <div id="message"></div>
 <p class="muted" style="font-size:12px">Only accounts activated by the portal administrator can access reports.</p>
 </section>
@@ -227,7 +230,15 @@ reject(new Error('Backend timed out. Check the Apps Script bridge and deployment
 },30000);
 });
 }
+function testBridge(){
+  showMessage('Testing secure bridge connection...');
 
+  callApi('ping',{}).then(result=>{
+    showMessage('SUCCESS: '+result.message);
+  }).catch(error=>{
+    showMessage('BRIDGE TEST FAILED: '+error.message);
+  });
+}
 window.addEventListener('message',event=>{
 if(event.source!==document.getElementById('bridge').contentWindow)return;
 const msg=event.data;
