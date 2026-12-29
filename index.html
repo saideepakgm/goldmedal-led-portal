@@ -19,44 +19,41 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
     body { background: var(--bg-body); color: var(--text-main); line-height: 1.5; }
 
-    /* Navbar */
     .navbar {
       background: var(--primary); color: #fff; padding: 0 24px; height: 64px;
       display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.12);
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
     .brand-badge { background: #ef4444; color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
     .nav-actions { display: flex; align-items: center; gap: 14px; }
     .user-pill { font-size: 0.85rem; color: #cbd5e1; background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 20px; }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 16px; font-size: 0.875rem; font-weight: 500; border-radius: 6px;
+      padding: 9px 16px; font-size: 0.875rem; font-weight: 500; border-radius: 6px;
       border: 1px solid transparent; cursor: pointer; transition: 0.15s ease;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
     .btn-outline:hover { background: #f8fafc; }
-    .btn-ghost-light { background: transparent; border-color: rgba(255,255,255,0.2); color: #fff; }
+    .btn-ghost-light { background: transparent; border-color: rgba(255,255,255,0.25); color: #fff; }
     .btn-ghost-light:hover { background: rgba(255,255,255,0.1); }
 
-    /* Layout & Cards */
     .container { max-width: 1280px; margin: 28px auto; padding: 0 24px; }
     .auth-wrapper { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 140px); }
     .auth-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 40px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      padding: 40px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.06);
     }
     .auth-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
-    .auth-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .auth-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
     .auth-actions { display: flex; flex-direction: column; gap: 12px; }
-    .auth-note { margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); background: #f8fafc; padding: 10px; border-radius: 6px; }
+    .auth-note { margin-top: 18px; font-size: 0.82rem; color: var(--text-muted); background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border); }
 
     .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -69,15 +66,13 @@
     .card-title { font-size: 1.05rem; font-weight: 600; }
     .card-body { padding: 24px; }
 
-    /* Filters & Inputs */
     .filter-group { display: flex; flex-wrap: wrap; gap: 12px; }
-    .form-control { padding: 8px 12px; font-size: 0.875rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; min-width: 170px; }
+    .form-control { padding: 9px 12px; font-size: 0.875rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; min-width: 170px; }
     .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; }
     .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
     .form-group .form-control { width: 100%; }
 
-    /* Table */
     .table-responsive { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
     th { background: #f8fafc; color: var(--text-muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; padding: 12px 24px; border-bottom: 1px solid var(--border); }
@@ -86,14 +81,13 @@
     .text-right { text-align: right; font-variant-numeric: tabular-nums; }
     .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
 
-    /* Party Checklist */
     .assign-box { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
     .party-checklist {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
       max-height: 220px; overflow-y: auto; padding: 14px; background: #f8fafc;
       border: 1px solid var(--border); border-radius: 6px; margin: 12px 0 16px;
     }
-    .checkbox-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .checkbox-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -111,12 +105,13 @@
   </header>
 
   <main class="container">
-    <!-- Login Section -->
+    <!-- Login View -->
     <section id="loginView" class="auth-wrapper">
       <div class="auth-card">
         <h2>Welcome</h2>
         <p>Sign in using your approved company Google account.</p>
         <div class="auth-actions">
+          <input type="email" id="loginEmailInput" class="form-control" style="width:100%;" placeholder="Enter your Google email (if prompted)">
           <button class="btn btn-primary" onclick="handleSignIn()">Sign in with Google</button>
           <button class="btn btn-outline" onclick="testBridge()">Test Bridge Connection</button>
         </div>
@@ -126,7 +121,7 @@
       </div>
     </section>
 
-    <!-- Dashboard Section -->
+    <!-- Dashboard View -->
     <section id="dashboardView" class="hidden">
       <div class="toolbar">
         <div>
@@ -189,7 +184,10 @@
           <div class="admin-grid">
             <div class="form-group">
               <label>Email</label>
-              <input type="email" id="empEmail" class="form-control" placeholder="user@company.com">
+              <div style="display:flex; gap:6px;">
+                <input type="email" id="empEmail" class="form-control" placeholder="user@company.com">
+                <button class="btn btn-outline" onclick="loadEmployeeParties()" title="Load existing employee & parties">Load</button>
+              </div>
             </div>
             <div class="form-group">
               <label>Employee name</label>
@@ -198,20 +196,18 @@
             <div class="form-group">
               <label>Role</label>
               <select id="empRole" class="form-control">
-                <option value="EXECUTIVE">EXECUTIVE</option>
-                <option value="ADMIN">ADMIN</option>
-              </select>
-            </div>
-            <div class="form-group">
-<script>
+ <script>
     let appState = {
       user: null,
       records: [],
       filteredRecords: []
     };
 
-    // Auto-authenticate when page loads
     window.addEventListener('DOMContentLoaded', () => {
+      const savedEmail = localStorage.getItem('gm_portal_email');
+      if (savedEmail) {
+        document.getElementById('loginEmailInput').value = savedEmail;
+      }
       handleSignIn();
     });
 
@@ -225,6 +221,7 @@
       }
 
       appState.user = userObj;
+      localStorage.setItem('gm_portal_email', userObj.email);
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashboardView').classList.remove('hidden');
       document.getElementById('btnSignOut').classList.remove('hidden');
@@ -241,7 +238,7 @@
     function renderTable(data) {
       appState.filteredRecords = data;
       const tbody = document.getElementById('reportTableBody');
-      
+
       document.getElementById('kpiRecords').textContent = data.length;
       const uniqueParties = new Set(data.map(r => r.partyName));
       document.getElementById('kpiParties').textContent = uniqueParties.size;
@@ -266,13 +263,10 @@
       const districts = [...new Set(records.map(r => r.district).filter(Boolean))].sort();
       const areas = [...new Set(records.map(r => r.area).filter(Boolean))].sort();
 
-      const distSel = document.getElementById('districtFilter');
-      const areaSel = document.getElementById('areaFilter');
-
-      distSel.innerHTML = '<option value="">All districts</option>' + 
+      document.getElementById('districtFilter').innerHTML = '<option value="">All districts</option>' +
         districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
-      
-      areaSel.innerHTML = '<option value="">All areas</option>' + 
+
+      document.getElementById('areaFilter').innerHTML = '<option value="">All areas</option>' +
         areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     }
 
@@ -315,54 +309,58 @@
       }[m]));
     }
 
-    // --- Backend Google Apps Script Bridges ---
     function handleSignIn() {
       const statusEl = document.getElementById('bridgeStatus');
+      const manualEmail = document.getElementById('loginEmailInput').value.trim();
       statusEl.textContent = 'Authenticating your Google session...';
-      if (typeof google !== 'undefined' && google.script) {
-        google.script.run
-          .withSuccessHandler(res => {
-            if (res && res.authorized) {
-              setUserSession(res.user);
-              refreshReport();
-            } else {
-              statusEl.textContent = res?.message || 'Access denied. Contact administrator.';
-              setUserSession(null);
-            }
-          })
-          .withFailureHandler(err => {
-            statusEl.textContent = 'Auth error: ' + err.message;
-          })
-          .authorizeUser();
+
+      if (typeof google === 'undefined' || !google.script) {
+        statusEl.textContent = 'Error: Must be opened via the deployed Google Apps Script Web App URL.';
+        return;
       }
+
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res && res.authorized) {
+            setUserSession(res.user);
+            refreshReport();
+          } else {
+            statusEl.textContent = res?.message || 'Access denied.';
+            setUserSession(null);
+          }
+        })
+        .withFailureHandler(err => {
+          statusEl.textContent = 'Auth error: ' + err.message;
+        })
+        .authorizeUser(manualEmail);
     }
 
     function handleSignOut() {
+      localStorage.removeItem('gm_portal_email');
+      document.getElementById('loginEmailInput').value = '';
+      document.getElementById('bridgeStatus').textContent = 'Signed out.';
       setUserSession(null);
     }
 
     function testBridge() {
       const statusEl = document.getElementById('bridgeStatus');
       statusEl.textContent = 'Testing connection...';
-      if (typeof google !== 'undefined' && google.script) {
-        google.script.run
-          .withSuccessHandler(res => statusEl.textContent = 'Bridge active: ' + JSON.stringify(res))
-          .withFailureHandler(err => statusEl.textContent = 'Bridge error: ' + err.message)
-          .ping();
-      }
+      google.script.run
+        .withSuccessHandler(res => statusEl.textContent = 'Connected: ' + JSON.stringify(res))
+        .withFailureHandler(err => statusEl.textContent = 'Bridge Error: ' + err.message)
+        .ping();
     }
 
     function refreshReport() {
-      if (typeof google !== 'undefined' && google.script) {
-        google.script.run
-          .withSuccessHandler(data => {
-            appState.records = data || [];
-            populateFilters(appState.records);
-            renderTable(appState.records);
-          })
-          .withFailureHandler(err => alert('Failed to load report: ' + err.message))
-          .getSchemeReport();
-      }
+      if (!appState.user) return;
+      google.script.run
+        .withSuccessHandler(data => {
+          appState.records = data || [];
+          populateFilters(appState.records);
+          renderTable(appState.records);
+        })
+        .withFailureHandler(err => alert('Failed to load report: ' + err.message))
+        .getSchemeReport(appState.user.email);
     }
 
     function saveEmployee() {
@@ -375,20 +373,55 @@
       if (!payload.email) return alert('Email is required.');
 
       google.script.run
-        .withSuccessHandler(() => alert('Employee saved successfully.'))
+        .withSuccessHandler(() => {
+          alert('Employee saved successfully.');
+          loadEmployeeParties();
+        })
         .withFailureHandler(err => alert('Error: ' + err.message))
-        .saveEmployeeAccess(payload);
+        .saveEmployeeAccess(appState.user.email, payload);
+    }
+
+    function loadEmployeeParties() {
+      const targetEmail = document.getElementById('empEmail').value.trim();
+      if (!targetEmail) return alert('Enter an employee email first.');
+
+      const box = document.getElementById('partyChecklist');
+      box.innerHTML = '<span style="color:var(--text-muted);font-size:0.85rem;">Loading parties...</span>';
+
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res.employee) {
+            document.getElementById('empName').value = res.employee.name || '';
+            document.getElementById('empRole').value = res.employee.role || 'EXECUTIVE';
+            document.getElementById('empStatus').value = res.employee.status || 'ACTIVE';
+          }
+          const assignedSet = new Set(res.assignedParties || []);
+          if (!res.allParties || !res.allParties.length) {
+            box.innerHTML = '<span style="color:var(--text-muted);font-size:0.85rem;">No parties found in Scheme_Report or Parties sheet.</span>';
+            return;
+          }
+          box.innerHTML = res.allParties.map(party => `
+            <label class="checkbox-item">
+              <input type="checkbox" value="${escapeHtml(party)}" ${assignedSet.has(party) ? 'checked' : ''}>
+              <span>${escapeHtml(party)}</span>
+            </label>
+          `).join('');
+        })
+        .withFailureHandler(err => {
+          box.innerHTML = `<span style="color:#dc2626;font-size:0.85rem;">${escapeHtml(err.message)}</span>`;
+        })
+        .getEmployeePartyData(appState.user.email, targetEmail);
     }
 
     function savePartyAssignments() {
-      const email = document.getElementById('empEmail').value.trim();
-      if (!email) return alert('Enter an employee email first.');
+      const targetEmail = document.getElementById('empEmail').value.trim();
+      if (!targetEmail) return alert('Enter an employee email first.');
       const checked = [...document.querySelectorAll('#partyChecklist input:checked')].map(cb => cb.value);
 
       google.script.run
-        .withSuccessHandler(() => alert('Party assignments updated.'))
+        .withSuccessHandler(() => alert('Party assignments saved.'))
         .withFailureHandler(err => alert('Error: ' + err.message))
-        .updatePartyAssignments(email, checked);
+        .updatePartyAssignments(appState.user.email, targetEmail, checked);
     }
 
     function resetAdminForm() {
@@ -396,6 +429,8 @@
       document.getElementById('empName').value = '';
       document.getElementById('empRole').value = 'EXECUTIVE';
       document.getElementById('empStatus').value = 'ACTIVE';
+      document.getElementById('partyChecklist').innerHTML =
+        '<span style="color: var(--text-muted); font-size: 0.85rem;">Enter an employee email and click "Load" to manage party assignments.</span>';
     }
   </script>
 </body>
